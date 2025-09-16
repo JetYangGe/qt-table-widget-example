@@ -1,5 +1,9 @@
-#include <qobject>
-#include <qapplication>
+#include <QObject>
+#include <QApplication>
+#include <QTableWidget>
+#include <QStyledItemDelegate>
+#include <QKeyEvent>
+#include <QDebug>
 
 class ItemDelegate : public QStyledItemDelegate
 {
@@ -16,6 +20,7 @@ public:
             QKeyEvent* keyEvent = static_cast<QKeyEvent*>(event);
             if (keyEvent->key() == Qt::Key_Space) {
                 qDebug() << "space pressed";
+                return true; // Event handled
             }
         }
         return false;
@@ -28,11 +33,11 @@ int main(int argc, char* argv[])
 {
     QApplication a(argc, argv);
 
-    QTableWidget* widget = new QTableWidget();
-    widget->setColumnCount(2);
-    widget->setRowCount(2);
-    widget->setItemDelegate(new ItemDelegate(widget));
-    widget->show();
+    QTableWidget widget;
+    widget.setColumnCount(2);
+    widget.setRowCount(2);
+    widget.setItemDelegate(new ItemDelegate(&widget));
+    widget.show();
 
     return a.exec();
 }
